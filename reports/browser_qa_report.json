@@ -1,0 +1,46 @@
+{
+  "scenarios": {
+    "landing_first_visit": {
+      "passed": true,
+      "images_total": 7,
+      "images_loaded": 7
+    },
+    "prediction_valid": {
+      "passed": true,
+      "displayed_price": "\u20b95.74 L",
+      "pdf_url": "http://localhost:8000/api/reports/prediction/9.pdf"
+    },
+    "prediction_v4_and_unseen": {
+      "passed": true,
+      "warning_shown": true
+    },
+    "models_comparison": {
+      "passed": true
+    },
+    "vehicles_and_photos": {
+      "passed": true
+    },
+    "history_persistence": {
+      "passed": true
+    },
+    "analytics_compare_about": {
+      "passed": true
+    },
+    "responsive_audit": {
+      "passed": true
+    }
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "failed_api_requests": [],
+  "broken_images": [],
+  "responsive_overflow": [],
+  "screenshots": [
+    "/home/antigravity/autoworth-ai/reports/screenshots/01_landing_desktop.png",
+    "/home/antigravity/autoworth-ai/reports/screenshots/02_predict_result_desktop.png",
+    "/home/antigravity/autoworth-ai/reports/screenshots/03_models_desktop.png",
+    "/home/antigravity/autoworth-ai/reports/screenshots/04_vehicles_desktop.png",
+    "/home/antigravity/autoworth-ai/reports/screenshots/05_analytics_desktop.png",
+    "/home/antigravity/autoworth-ai/reports/screenshots/06_landing_mobile.png"
+  ]
+}

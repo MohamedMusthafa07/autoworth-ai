@@ -1,0 +1,150 @@
+{
+  "core": {
+    "dataset": "cardekho_core",
+    "source_mirror": "https://github.com/BALAJIHARIDASAN/Cardekho_pricing_project",
+    "mirror_license": "Apache-2.0",
+    "initial_rows": 15411,
+    "missing_before": {
+      "car_name": 0,
+      "brand": 0,
+      "model": 0,
+      "vehicle_age": 0,
+      "km_driven": 0,
+      "seller_type": 0,
+      "fuel_type": 0,
+      "transmission_type": 0,
+      "mileage": 0,
+      "engine": 0,
+      "max_power": 0,
+      "seats": 0,
+      "selling_price": 0
+    },
+    "duplicates_removed": 167,
+    "invalid_removed": {
+      "selling_price_out_of_range": 0,
+      "vehicle_age_out_of_range": 0,
+      "km_driven_out_of_range": 2,
+      "engine_cc_invalid": 0,
+      "max_power_invalid": 0,
+      "mileage_invalid": 0,
+      "seats_invalid": 2
+    },
+    "total_invalid_removed": 4,
+    "clean_rows": 15240,
+    "missing_after": {
+      "car_name": 0,
+      "brand": 0,
+      "model": 0,
+      "vehicle_age": 0,
+      "km_driven": 0,
+      "seller_type": 0,
+      "fuel_type": 0,
+      "transmission_type": 0,
+      "mileage": 0,
+      "engine": 0,
+      "max_power": 0,
+      "seats": 0,
+      "selling_price": 0,
+      "slug": 0,
+      "estimated_year": 0,
+      "power_per_liter": 0,
+      "km_per_year": 0,
+      "is_luxury_tail": 0
+    },
+    "unique_brands": 31,
+    "unique_models": 120,
+    "year_range": [
+      1992,
+      2021
+    ],
+    "price_range_inr": [
+      40000,
+      39500000
+    ],
+    "luxury_tail_threshold_inr": 5748635,
+    "luxury_tail_count": 77,
+    "snapshot_reference_year": 2021
+  },
+  "v4": {
+    "dataset": "cardekho_v4",
+    "source_mirror": "https://github.com/skills-cogrammar/C7-Lecture-Backpack",
+    "mirror_license": "MIT",
+    "initial_rows": 2059,
+    "missing_before": {
+      "Make": 0,
+      "Model": 0,
+      "Price": 0,
+      "Year": 0,
+      "Kilometer": 0,
+      "Fuel Type": 0,
+      "Transmission": 0,
+      "Location": 0,
+      "Color": 0,
+      "Owner": 0,
+      "Seller Type": 0,
+      "Engine": 80,
+      "Max Power": 80,
+      "Max Torque": 80,
+      "Drivetrain": 136,
+      "Length": 64,
+      "Width": 64,
+      "Height": 64,
+      "Seating Capacity": 64,
+      "Fuel Tank Capacity": 113
+    },
+    "duplicates_removed": 0,
+    "invalid_removed": {
+      "selling_price_out_of_range": 0,
+      "year_out_of_range": 1,
+      "km_driven_out_of_range": 2
+    },
+    "total_invalid_removed": 3,
+    "clean_rows": 2056,
+    "missing_after_note": "Remaining numeric NaNs in v4 are imputed strictly inside the sklearn train Pipeline to avoid leakage.",
+    "missing_after": {
+      "slug": 0,
+      "brand": 0,
+      "model_short": 0,
+      "model_full": 0,
+      "year": 0,
+      "vehicle_age": 0,
+      "km_driven": 0,
+      "fuel_type": 0,
+      "transmission_type": 0,
+      "owner": 0,
+      "seller_type": 0,
+      "location": 0,
+      "color": 0,
+      "drivetrain": 0,
+      "engine": 80,
+      "max_power": 80,
+      "torque_nm": 80,
+      "seats": 64,
+      "fuel_tank_capacity": 113,
+      "length_mm": 64,
+      "width_mm": 64,
+      "height_mm": 64,
+      "power_per_liter": 80,
+      "km_per_year": 0,
+      "selling_price": 0
+    },
+    "unique_brands": 33,
+    "unique_locations": 77,
+    "owner_categories": [
+      "First Owner",
+      "Fourth & Above",
+      "Second Owner",
+      "Third Owner",
+      "Unregistered"
+    ],
+    "year_range": [
+      1996,
+      2022
+    ],
+    "price_range_inr": [
+      49000,
+      35000000
+    ],
+    "snapshot_reference_year": 2022
+  }
+}

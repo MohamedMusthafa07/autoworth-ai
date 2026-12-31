@@ -1,0 +1,34 @@
+project: AutoWorth AI
+version: 1.0.0
+methodology: Spec-Driven Development (OpenSpec)
+organization: SAM AI Technologies
+internship_task: Task 1 - Used Car Price Prediction
+market: India
+currency: INR
+api_budget: 0
+primary_datasets:
+  - id: cardekho_core
+    records: 15411
+    source_mirror: https://github.com/BALAJIHARIDASAN/Cardekho_pricing_project
+    mirror_license: Apache-2.0
+    upstream_origin: CarDekho.com public India used-car listings (Kaggle mirror)
+  - id: cardekho_v4
+    records: 2059
+    source_mirror: https://github.com/skills-cogrammar/C7-Lecture-Backpack
+    mirror_license: MIT
+    upstream_origin: CarDekho.com public India used-car listings v4 (Kaggle mirror)
+image_source:
+  provider: Wikimedia Commons MediaWiki Action API
+  endpoint: https://commons.wikimedia.org/w/api.php
+  attribution_required: true
+mandatory_algorithms:
+  - Linear Regression
+  - Decision Tree Regression
+optional_algorithms:
+  - Random Forest Regression
+  - Gradient Boosting Regression
+stack:
+  frontend: Next.js + TypeScript + Tailwind CSS + Recharts
+  backend: FastAPI + Pydantic v2 + SQLite + ReportLab
+  ml: Pandas + NumPy + Scikit-learn + Matplotlib + Joblib
+  testing: Pytest + HTTPX + Playwright

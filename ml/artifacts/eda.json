@@ -1,0 +1,872 @@
+{
+  "summary": {
+    "total_clean_records": 15240,
+    "v4_clean_records": 2056,
+    "unique_brands": 31,
+    "unique_models": 120,
+    "mean_price_inr": 774653,
+    "median_price_inr": 559000,
+    "min_price_inr": 40000,
+    "max_price_inr": 39500000,
+    "p25_price_inr": 385000,
+    "p75_price_inr": 825000,
+    "avg_km_driven": 55315,
+    "avg_vehicle_age": 6.0,
+    "avg_mileage_kmpl": 19.7,
+    "avg_engine_cc": 1486,
+    "year_min": 1992,
+    "year_max": 2021
+  },
+  "preprocessing": {
+    "core": {
+      "dataset": "cardekho_core",
+      "source_mirror": "https://github.com/BALAJIHARIDASAN/Cardekho_pricing_project",
+      "mirror_license": "Apache-2.0",
+      "initial_rows": 15411,
+      "missing_before": {
+        "car_name": 0,
+        "brand": 0,
+        "model": 0,
+        "vehicle_age": 0,
+        "km_driven": 0,
+        "seller_type": 0,
+        "fuel_type": 0,
+        "transmission_type": 0,
+        "mileage": 0,
+        "engine": 0,
+        "max_power": 0,
+        "seats": 0,
+        "selling_price": 0
+      },
+      "duplicates_removed": 167,
+      "invalid_removed": {
+        "selling_price_out_of_range": 0,
+        "vehicle_age_out_of_range": 0,
+        "km_driven_out_of_range": 2,
+        "engine_cc_invalid": 0,
+        "max_power_invalid": 0,
+        "mileage_invalid": 0,
+        "seats_invalid": 2
+      },
+      "total_invalid_removed": 4,
+      "clean_rows": 15240,
+      "missing_after": {
+        "car_name": 0,
+        "brand": 0,
+        "model": 0,
+        "vehicle_age": 0,
+        "km_driven": 0,
+        "seller_type": 0,
+        "fuel_type": 0,
+        "transmission_type": 0,
+        "mileage": 0,
+        "engine": 0,
+        "max_power": 0,
+        "seats": 0,
+        "selling_price": 0,
+        "slug": 0,
+        "estimated_year": 0,
+        "power_per_liter": 0,
+        "km_per_year": 0,
+        "is_luxury_tail": 0
+      },
+      "unique_brands": 31,
+      "unique_models": 120,
+      "year_range": [
+        1992,
+        2021
+      ],
+      "price_range_inr": [
+        40000,
+        39500000
+      ],
+      "luxury_tail_threshold_inr": 5748635,
+      "luxury_tail_count": 77,
+      "snapshot_reference_year": 2021
+    },
+    "v4": {
+      "dataset": "cardekho_v4",
+      "source_mirror": "https://github.com/skills-cogrammar/C7-Lecture-Backpack",
+      "mirror_license": "MIT",
+      "initial_rows": 2059,
+      "missing_before": {
+        "Make": 0,
+        "Model": 0,
+        "Price": 0,
+        "Year": 0,
+        "Kilometer": 0,
+        "Fuel Type": 0,
+        "Transmission": 0,
+        "Location": 0,
+        "Color": 0,
+        "Owner": 0,
+        "Seller Type": 0,
+        "Engine": 80,
+        "Max Power": 80,
+        "Max Torque": 80,
+        "Drivetrain": 136,
+        "Length": 64,
+        "Width": 64,
+        "Height": 64,
+        "Seating Capacity": 64,
+        "Fuel Tank Capacity": 113
+      },
+      "duplicates_removed": 0,
+      "invalid_removed": {
+        "selling_price_out_of_range": 0,
+        "year_out_of_range": 1,
+        "km_driven_out_of_range": 2
+      },
+      "total_invalid_removed": 3,
+      "clean_rows": 2056,
+      "missing_after_note": "Remaining numeric NaNs in v4 are imputed strictly inside the sklearn train Pipeline to avoid leakage.",
+      "missing_after": {
+        "slug": 0,
+        "brand": 0,
+        "model_short": 0,
+        "model_full": 0,
+        "year": 0,
+        "vehicle_age": 0,
+        "km_driven": 0,
+        "fuel_type": 0,
+        "transmission_type": 0,
+        "owner": 0,
+        "seller_type": 0,
+        "location": 0,
+        "color": 0,
+        "drivetrain": 0,
+        "engine": 80,
+        "max_power": 80,
+        "torque_nm": 80,
+        "seats": 64,
+        "fuel_tank_capacity": 113,
+        "length_mm": 64,
+        "width_mm": 64,
+        "height_mm": 64,
+        "power_per_liter": 80,
+        "km_per_year": 0,
+        "selling_price": 0
+      },
+      "unique_brands": 33,
+      "unique_locations": 77,
+      "owner_categories": [
+        "First Owner",
+        "Fourth & Above",
+        "Second Owner",
+        "Third Owner",
+        "Unregistered"
+      ],
+      "year_range": [
+        1996,
+        2022
+      ],
+      "price_range_inr": [
+        49000,
+        35000000
+      ],
+      "snapshot_reference_year": 2022
+    }
+  },
+  "price_distribution": [
+    {
+      "label": "<2L",
+      "count": 595
+    },
+    {
+      "label": "2-4L",
+      "count": 3500
+    },
+    {
+      "label": "4-6L",
+      "count": 4195
+    },
+    {
+      "label": "6-8L",
+      "count": 2906
+    },
+    {
+      "label": "8-10L",
+      "count": 1491
+    },
+    {
+      "label": "10-15L",
+      "count": 1201
+    },
+    {
+      "label": "15-20L",
+      "count": 558
+    },
+    {
+      "label": "20-30L",
+      "count": 384
+    },
+    {
+      "label": "30-50L",
+      "count": 287
+    },
+    {
+      "label": "50-100L",
+      "count": 116
+    },
+    {
+      "label": "100L+",
+      "count": 7
+    }
+  ],
+  "top_brands": [
+    {
+      "brand": "Maruti Suzuki",
+      "count": 4933,
+      "median_price": 465000,
+      "mean_price": 486985,
+      "avg_age": 5.9,
+      "avg_km": 51387
+    },
+    {
+      "brand": "Hyundai",
+      "count": 2952,
+      "median_price": 525000,
+      "mean_price": 576479,
+      "avg_age": 6.1,
+      "avg_km": 50347
+    },
+    {
+      "brand": "Honda",
+      "count": 1475,
+      "median_price": 590000,
+      "mean_price": 617793,
+      "avg_age": 6.3,
+      "avg_km": 53535
+    },
+    {
+      "brand": "Mahindra",
+      "count": 998,
+      "median_price": 750000,
+      "mean_price": 788176,
+      "avg_age": 6.0,
+      "avg_km": 69341
+    },
+    {
+      "brand": "Toyota",
+      "count": 789,
+      "median_price": 1275000,
+      "mean_price": 1371497,
+      "avg_age": 6.5,
+      "avg_km": 91841
+    },
+    {
+      "brand": "Ford",
+      "count": 776,
+      "median_price": 566000,
+      "mean_price": 633716,
+      "avg_age": 6.0,
+      "avg_km": 58324
+    },
+    {
+      "brand": "Volkswagen",
+      "count": 614,
+      "median_price": 499000,
+      "mean_price": 515520,
+      "avg_age": 6.7,
+      "avg_km": 62850
+    },
+    {
+      "brand": "Renault",
+      "count": 527,
+      "median_price": 395000,
+      "mean_price": 442529,
+      "avg_age": 4.8,
+      "avg_km": 47803
+    },
+    {
+      "brand": "BMW",
+      "count": 436,
+      "median_price": 2287500,
+      "mean_price": 2686674,
+      "avg_age": 6.6,
+      "avg_km": 51094
+    },
+    {
+      "brand": "Tata",
+      "count": 421,
+      "median_price": 550000,
+      "mean_price": 684561,
+      "avg_age": 4.3,
+      "avg_km": 47466
+    },
+    {
+      "brand": "Skoda",
+      "count": 333,
+      "median_price": 590000,
+      "mean_price": 785243,
+      "avg_age": 6.8,
+      "avg_km": 64784
+    },
+    {
+      "brand": "Mercedes-Benz",
+      "count": 331,
+      "median_price": 1800000,
+      "mean_price": 2483647,
+      "avg_age": 7.6,
+      "avg_km": 55648
+    },
+    {
+      "brand": "Audi",
+      "count": 190,
+      "median_price": 1700000,
+      "mean_price": 1970753,
+      "avg_age": 7.4,
+      "avg_km": 58600
+    },
+    {
+      "brand": "Datsun",
+      "count": 170,
+      "median_price": 300000,
+      "mean_price": 320518,
+      "avg_age": 4.1,
+      "avg_km": 33004
+    },
+    {
+      "brand": "Jaguar",
+      "count": 58,
+      "median_price": 2500000,
+      "mean_price": 2647224,
+      "avg_age": 6.4,
+      "avg_km": 44499
+    }
+  ],
+  "fuel_breakdown": [
+    {
+      "label": "Petrol",
+      "count": 7554,
+      "median_price": 460000,
+      "mean_price": 572239
+    },
+    {
+      "label": "Diesel",
+      "count": 7339,
+      "median_price": 700000,
+      "mean_price": 1000359
+    },
+    {
+      "label": "CNG",
+      "count": 299,
+      "median_price": 370000,
+      "mean_price": 417689
+    },
+    {
+      "label": "LPG",
+      "count": 44,
+      "median_price": 182500,
+      "mean_price": 206273
+    },
+    {
+      "label": "Electric",
+      "count": 4,
+      "median_price": 1857500,
+      "mean_price": 1853500
+    }
+  ],
+  "transmission_breakdown": [
+    {
+      "label": "Manual",
+      "count": 12091,
+      "median_price": 500000,
+      "mean_price": 565642
+    },
+    {
+      "label": "Automatic",
+      "count": 3149,
+      "median_price": 1050000,
+      "mean_price": 1577176
+    }
+  ],
+  "seller_breakdown": [
+    {
+      "label": "Dealer",
+      "count": 9457,
+      "median_price": 590000,
+      "mean_price": 870313
+    },
+    {
+      "label": "Individual",
+      "count": 5610,
+      "median_price": 510000,
+      "mean_price": 619645
+    },
+    {
+      "label": "Trustmark Dealer",
+      "count": 173,
+      "median_price": 540000,
+      "mean_price": 571960
+    }
+  ],
+  "age_depreciation": [
+    {
+      "vehicle_age": 1,
+      "count": 221,
+      "median_price": 750000,
+      "mean_price": 1096977
+    },
+    {
+      "vehicle_age": 2,
+      "count": 1134,
+      "median_price": 818000,
+      "mean_price": 1144505
+    },
+    {
+      "vehicle_age": 3,
+      "count": 1896,
+      "median_price": 748000,
+      "mean_price": 977327
+    },
+    {
+      "vehicle_age": 4,
+      "count": 2220,
+      "median_price": 695500,
+      "mean_price": 949042
+    },
+    {
+      "vehicle_age": 5,
+      "count": 2093,
+      "median_price": 600000,
+      "mean_price": 820012
+    },
+    {
+      "vehicle_age": 6,
+      "count": 1904,
+      "median_price": 550000,
+      "mean_price": 728161
+    },
+    {
+      "vehicle_age": 7,
+      "count": 1427,
+      "median_price": 500000,
+      "mean_price": 700072
+    },
+    {
+      "vehicle_age": 8,
+      "count": 1271,
+      "median_price": 450000,
+      "mean_price": 627511
+    },
+    {
+      "vehicle_age": 9,
+      "count": 1014,
+      "median_price": 400000,
+      "mean_price": 592262
+    },
+    {
+      "vehicle_age": 10,
+      "count": 706,
+      "median_price": 335500,
+      "mean_price": 496466
+    },
+    {
+      "vehicle_age": 11,
+      "count": 541,
+      "median_price": 295000,
+      "mean_price": 429107
+    },
+    {
+      "vehicle_age": 12,
+      "count": 293,
+      "median_price": 260000,
+      "mean_price": 318290
+    },
+    {
+      "vehicle_age": 13,
+      "count": 234,
+      "median_price": 210000,
+      "mean_price": 273940
+    },
+    {
+      "vehicle_age": 14,
+      "count": 129,
+      "median_price": 190000,
+      "mean_price": 260682
+    },
+    {
+      "vehicle_age": 15,
+      "count": 90,
+      "median_price": 142500,
+      "mean_price": 188376
+    },
+    {
+      "vehicle_age": 16,
+      "count": 25,
+      "median_price": 100000,
+      "mean_price": 126240
+    },
+    {
+      "vehicle_age": 17,
+      "count": 17,
+      "median_price": 110000,
+      "mean_price": 156471
+    },
+    {
+      "vehicle_age": 18,
+      "count": 10,
+      "median_price": 100000,
+      "mean_price": 126000
+    }
+  ],
+  "km_price_curve": [
+    {
+      "bucket": "0-20k",
+      "count": 2347,
+      "median_price": 655000
+    },
+    {
+      "bucket": "20-40k",
+      "count": 3630,
+      "median_price": 600000
+    },
+    {
+      "bucket": "40-60k",
+      "count": 3722,
+      "median_price": 550000
+    },
+    {
+      "bucket": "60-80k",
+      "count": 2996,
+      "median_price": 500000
+    },
+    {
+      "bucket": "80-100k",
+      "count": 1276,
+      "median_price": 525000
+    },
+    {
+      "bucket": "100-150k",
+      "count": 989,
+      "median_price": 520000
+    },
+    {
+      "bucket": "150k+",
+      "count": 280,
+      "median_price": 505000
+    }
+  ],
+  "correlation_matrix": {
+    "features": [
+      "selling_price",
+      "vehicle_age",
+      "km_driven",
+      "mileage",
+      "engine",
+      "max_power",
+      "seats",
+      "power_per_liter"
+    ],
+    "matrix": [
+      [
+        1.0,
+        -0.241,
+        -0.106,
+        -0.305,
+        0.586,
+        0.751,
+        0.115,
+        0.413
+      ],
+      [
+        -0.241,
+        1.0,
+        0.424,
+        -0.257,
+        0.099,
+        0.004,
+        0.032,
+        -0.173
+      ],
+      [
+        -0.106,
+        0.424,
+        1.0,
+        -0.124,
+        0.231,
+        0.046,
+        0.233,
+        -0.241
+      ],
+      [
+        -0.305,
+        -0.257,
+        -0.124,
+        1.0,
+        -0.632,
+        -0.532,
+        -0.442,
+        -0.093
+      ],
+      [
+        0.586,
+        0.099,
+        0.231,
+        -0.632,
+        1.0,
+        0.807,
+        0.553,
+        0.005
+      ],
+      [
+        0.751,
+        0.004,
+        0.046,
+        -0.532,
+        0.807,
+        1.0,
+        0.173,
+        0.565
+      ],
+      [
+        0.115,
+        0.032,
+        0.233,
+        -0.442,
+        0.553,
+        0.173,
+        1.0,
+        -0.401
+      ],
+      [
+        0.413,
+        -0.173,
+        -0.241,
+        -0.093,
+        0.005,
+        0.565,
+        -0.401,
+        1.0
+      ]
+    ],
+    "target_correlations": [
+      {
+        "feature": "vehicle_age",
+        "correlation": -0.241
+      },
+      {
+        "feature": "km_driven",
+        "correlation": -0.106
+      },
+      {
+        "feature": "mileage",
+        "correlation": -0.305
+      },
+      {
+        "feature": "engine",
+        "correlation": 0.586
+      },
+      {
+        "feature": "max_power",
+        "correlation": 0.751
+      },
+      {
+        "feature": "seats",
+        "correlation": 0.115
+      },
+      {
+        "feature": "power_per_liter",
+        "correlation": 0.413
+      }
+    ]
+  },
+  "v4_insights": {
+    "owner_breakdown": [
+      {
+        "label": "First Owner",
+        "count": 1618,
+        "median_price": 849500,
+        "mean_price": 1714941
+      },
+      {
+        "label": "Second Owner",
+        "count": 373,
+        "median_price": 775000,
+        "mean_price": 1438051
+      },
+      {
+        "label": "Third Owner",
+        "count": 41,
+        "median_price": 399000,
+        "mean_price": 1998561
+      },
+      {
+        "label": "Unregistered",
+        "count": 20,
+        "median_price": 4750000,
+        "mean_price": 5289600
+      },
+      {
+        "label": "Fourth & Above",
+        "count": 4,
+        "median_price": 140000,
+        "mean_price": 152500
+      }
+    ],
+    "top_cities": [
+      {
+        "label": "Mumbai",
+        "count": 342,
+        "median_price": 897000,
+        "mean_price": 1721570
+      },
+      {
+        "label": "Delhi",
+        "count": 307,
+        "median_price": 1475000,
+        "mean_price": 2585111
+      },
+      {
+        "label": "Pune",
+        "count": 144,
+        "median_price": 862500,
+        "mean_price": 1977764
+      },
+      {
+        "label": "Bangalore",
+        "count": 132,
+        "median_price": 1235000,
+        "mean_price": 2028720
+      },
+      {
+        "label": "Hyderabad",
+        "count": 116,
+        "median_price": 965000,
+        "mean_price": 2079776
+      },
+      {
+        "label": "Lucknow",
+        "count": 78,
+        "median_price": 682500,
+        "mean_price": 964333
+      },
+      {
+        "label": "Ahmedabad",
+        "count": 69,
+        "median_price": 850000,
+        "mean_price": 1453739
+      },
+      {
+        "label": "Chennai",
+        "count": 63,
+        "median_price": 1750000,
+        "mean_price": 2992048
+      },
+      {
+        "label": "Kolkata",
+        "count": 60,
+        "median_price": 562500,
+        "mean_price": 922750
+      },
+      {
+        "label": "Kanpur",
+        "count": 52,
+        "median_price": 437500,
+        "mean_price": 518654
+      },
+      {
+        "label": "Ludhiana",
+        "count": 47,
+        "median_price": 1075000,
+        "mean_price": 1475745
+      },
+      {
+        "label": "Patna",
+        "count": 47,
+        "median_price": 700000,
+        "mean_price": 852128
+      }
+    ],
+    "drivetrain_breakdown": [
+      {
+        "label": "FWD",
+        "count": 1328,
+        "median_price": 643500,
+        "mean_price": 898215
+      },
+      {
+        "label": "RWD",
+        "count": 320,
+        "median_price": 2237500,
+        "mean_price": 3158981
+      },
+      {
+        "label": "AWD",
+        "count": 272,
+        "median_price": 3450000,
+        "mean_price": 4292919
+      }
+    ],
+    "top_colors": [
+      {
+        "label": "White",
+        "count": 801,
+        "median_price": 891000,
+        "mean_price": 1777052
+      },
+      {
+        "label": "Silver",
+        "count": 285,
+        "median_price": 565000,
+        "mean_price": 963035
+      },
+      {
+        "label": "Grey",
+        "count": 220,
+        "median_price": 642500,
+        "mean_price": 1201441
+      },
+      {
+        "label": "Blue",
+        "count": 190,
+        "median_price": 1639500,
+        "mean_price": 2909432
+      },
+      {
+        "label": "Black",
+        "count": 163,
+        "median_price": 1825000,
+        "mean_price": 2955429
+      },
+      {
+        "label": "Red",
+        "count": 153,
+        "median_price": 725000,
+        "mean_price": 1330954
+      },
+      {
+        "label": "Brown",
+        "count": 82,
+        "median_price": 702500,
+        "mean_price": 1121951
+      },
+      {
+        "label": "Maroon",
+        "count": 37,
+        "median_price": 628000,
+        "mean_price": 1243000
+      },
+      {
+        "label": "Gold",
+        "count": 30,
+        "median_price": 575000,
+        "mean_price": 805233
+      },
+      {
+        "label": "Bronze",
+        "count": 28,
+        "median_price": 780000,
+        "mean_price": 1545643
+      }
+    ]
+  },
+  "key_findings": [
+    "Max power (0.75) and engine displacement (0.59) show the strongest positive linear correlations with selling price.",
+    "Vehicle age (-0.24) and odometer reading (-0.11) correlate negatively with price, confirming classic Indian market depreciation.",
+    "Maruti Suzuki leads listing volume with 4,933 cars (median \u20b94.65 L).",
+    "Automatic transmissions command substantially higher median resale prices than manual vehicles across both datasets.",
+    "CarDekho v4 confirms ownership dilution: First Owner listings command significantly higher median resale values than Second/Third Owner vehicles."
+  ]
+}
